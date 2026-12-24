@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_array_test_answers",
+  "source_file": "7 Processing Data Iteratively",
+  "source_blob_sha": "31d5cc1e3ffd8d171b7321614d49d3ec2aba0302",
+  "source_commit": "dbec0d3261358b5b3753c492f28a3f48170ea1af",
+  "notes": "Section 7 (temporary array scoring) unchanged; autoexec supplies 6 sample rows standing in for prg1.test_answers."
+}

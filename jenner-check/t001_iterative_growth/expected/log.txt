@@ -1,0 +1,124 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Hw7 Processing Data Iteratively */
+5          /* Yuyu Fan */
+6          /* 1 */
+7          data work.future_costs;
+8          wages = 12874000;
+9          retire = 1765000;
+10         medicine= 649000;
+11         year=2019;
+12          do i= 1 to 10;
+13            year=year+1;
+14            wages =  wages* 1.03;
+15            retire=  retire*1.014;
+16            medicine= medicine*1.095;
+17            totalcost= wages+retire+medicine;
+18            output;
+19           end;
+20         Run;
+
+NOTE: The data set WORK.FUTURE_COSTS has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         PROC PRINT data = work.future_costs;
+23         Run;
+
+NOTE: There were 10 observations read from the data set WORK.FUTURE_COSTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24
+25         data work.future_costs;
+26         wages = 12874000;
+27         retire = 1765000;
+28         medicine= 649000;
+29         income = 50000000;
+30         year=2019;
+31          do until (totalcost>income);
+32            year=year+1;
+33            wages =  wages* 1.03;
+34            retire=  retire*1.014;
+35            medicine= medicine*1.095;
+36            income = income * 1.01;
+37            totalcost= wages+retire+medicine;
+38            output;
+39           end;
+40         Run;
+
+NOTE: The data set WORK.FUTURE_COSTS has 42 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41         /*takes 42 or in 2061 years when total cost exceeds income*/
+42
+43         /* 2 */
+44         data work.expenses;
+45         income = 50000000;
+46         expenses = 38750000;
+47         year= 0;
+48          do until (expenses>income or year >30);
+49           income = income * 1.01;
+50           expenses = expenses * 1.02;
+51            year = year+1;
+52           output;
+53          end;
+54         Run;
+
+NOTE: The data set WORK.EXPENSES has 26 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56          PROC PRINT data =work.expenses;
+57          format Income dollar14.2 Expenses dollar14.2 ;
+58          Run;
+
+NOTE: There were 26 observations read from the data set WORK.EXPENSES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         /* 3 */
+61         data work.income;
+62           income = 50000000;
+63           expenses = 38750000;
+64          do year=1 to 75;
+65           income = income * 1.01;
+66           expenses = expenses * 1.02;
+67           if expenses > income then leave;
+68           output;
+69          end;
+70         Run;
+
+NOTE: The data set WORK.INCOME has 25 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         Proc print data = work.income;
+73         format Income dollar14.2 Expenses dollar14.2 ;
+74         Run;
+
+NOTE: There were 25 observations read from the data set WORK.INCOME.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

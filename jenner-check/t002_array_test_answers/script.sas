@@ -1,0 +1,20 @@
+/* 7 */ 
+PROC PRINT DATA= prg1.test_answers;
+RUN;
+data passed failed;
+  SET prg1.test_answers;
+  ARRAY answer{10}$_temporary_('A', 'C', 'C', 'B', 'E', 'E', 'D', 'B', 'B', 'A');
+  array point{10};
+  array Q{10} Q1-Q10;
+  do i = 1 to 10;
+    if answer{i}=q{i} then point{i}=1;
+    else point{i}=0;
+  end;
+  Score = sum(point1, point2, point3, point4,point5,point6, point7, point8, point9, point10);
+  if Score ge 7 then output passed;
+  else output failed;
+Run;
+PROC PRINT data = passed;
+Run;
+PROC PRINT data = failed;
+Run; 

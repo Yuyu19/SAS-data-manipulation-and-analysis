@@ -1,0 +1,102 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* HW 16 Simulating Univariate Distributions */
+5          /* Yuyu Fan */
+6
+7          /* 1 */
+8          /* a */
+9          %let seed=54321;
+10         %let numobs=1000;
+11         Data s1(drop=i);
+12             call streaminit(&seed);
+13             do p=0.2 to 0.6 by 0.2;
+14             do i=1 to &numobs;
+15         	x=rand("geometric",p);
+16         	output;
+17         	end;
+18           end;
+19         run;
+
+NOTE: The data set WORK.S1 has 1000 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         /* b */
+22         proc sql;
+23         create table geomnum as
+24         select p,x , count(*) as Occurrences
+25         from s1
+26         group by x,p;
+NOTE: Table WORK.GEOMNUM created, with 16 rows and 3 columns.
+27         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+28
+29         /* 2 */
+30         /* a */
+31         %let a=-2;
+32         %let b=2;
+33         %let obs=1000;
+34         data rand (drop=i);
+35         call streaminit(54321);
+36         	do i=1 to &obs;
+37         		x=rand("Uniform",&a,&b);
+38         		output ;
+39         	end;
+40         run;
+
+NOTE: The data set WORK.RAND has 1000 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         /* b */
+43         proc means data=rand mean max min;
+44         run;
+NOTE: There were 100 observations read from the data set WORK.RAND.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45
+46         /* c */
+47         %macro unif_a_b(varnm=x,a=0,b=1,seed=54321,obs=100,outdata=unif_a_b);
+48         data &outdata (drop=i);
+49         call streaminit(&seed);
+50         	do i=1 to &obs;
+51         		&varnm=rand("Uniform",&a,&b);
+52         		output;
+53         	end;
+54         run;
+55
+56         /* d,e */
+57         proc means data=&outdata mean max min;
+58         run;
+59
+60         %mend;
+61         %unif_a_b(a=-1,b=3,seed=54321,obs=1000,outdata=tmp)
+
+NOTE: The data set WORK.TMP has 1000 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 100 observations read from the data set WORK.TMP.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62

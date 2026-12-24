@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-24T16:04:36.943049Z",
+  "_captured_run_id": "r_e82d5860579744a5a0dcb96eee6ce638",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.S1 has 1000 observations and 2 variables.",
+    "NOTE: The data set WORK.RAND has 1000 observations and 1 variables.",
+    "NOTE: There were 100 observations read from the data set WORK.RAND."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

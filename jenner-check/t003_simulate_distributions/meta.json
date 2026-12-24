@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_simulate_distributions",
+  "source_file": "16 Simulating Univariate Distributions",
+  "source_blob_sha": "e720d4c2168ed7cc28e5079df9a48bf6661ddbff",
+  "source_commit": "dbec0d3261358b5b3753c492f28a3f48170ea1af",
+  "notes": "Parts 1 and 2 of the univariate simulation homework, unchanged; the PROC SGPLOT and PROC IML parts are not included."
+}
