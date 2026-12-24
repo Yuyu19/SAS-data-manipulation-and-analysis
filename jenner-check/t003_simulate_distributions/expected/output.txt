@@ -1,0 +1,22 @@
+                                                   The Jenner System             16:04 Thursday, December 24, 2026     1
+
+                                                  The MEANS Procedure
+
+                                                 Analysis Variable : x
+
+                                              Mean         Maximum         Minimum
+                                      --------------------------------------------
+                                        -0.1116325       1.9618596      -1.9337095
+                                      --------------------------------------------
+
+                                                   The Jenner System             16:04 Thursday, December 24, 2026     2
+
+                                                  The MEANS Procedure
+
+                                                 Analysis Variable : x
+
+                                              Mean         Maximum         Minimum
+                                      --------------------------------------------
+                                         0.8883675       2.9618596      -0.9337095
+                                      --------------------------------------------
+

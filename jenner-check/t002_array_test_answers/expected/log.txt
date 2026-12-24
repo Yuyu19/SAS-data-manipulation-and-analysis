@@ -1,0 +1,74 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample stand-in for prg1.test_answers (course library not available) */
+5          libname prg1 '.';
+NOTE: Libref PRG1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c186ea9afbab45aa9509686da6537a5e
+6          data prg1.test_answers;
+7            length id 8 Q1-Q10 $1;
+8            input id Q1-Q10;
+9            datalines;
+16         ;
+17         run;
+
+NOTE: The data set PRG1.TEST_ANSWERS has 6 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         /* 7 */
+20         PROC PRINT DATA= prg1.test_answers;
+21         RUN;
+
+NOTE: There were 6 observations read from the data set PRG1.TEST_ANSWERS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22         data passed failed;
+23           SET prg1.test_answers;
+24           ARRAY answer{10}$_temporary_('A', 'C', 'C', 'B', 'E', 'E', 'D', 'B', 'B', 'A');
+25           array point{10};
+26           array Q{10} Q1-Q10;
+27           do i = 1 to 10;
+28             if answer{i}=q{i} then point{i}=1;
+29             else point{i}=0;
+30           end;
+31           Score = sum(point1, point2, point3, point4,point5,point6, point7, point8, point9, point10);
+32           if Score ge 7 then output passed;
+33           else output failed;
+34         Run;
+WARNING: The array POINT has the same name as a function. Parenthesized references to POINT are array references, not function references, for the rest of the DATA step.
+
+NOTE: There were 6 observations read from the data set PRG1.TEST_ANSWERS.
+NOTE: The data set WORK.PASSED has 4 observations and 23 variables.
+NOTE: The data set WORK.FAILED has 2 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+35         PROC PRINT data = passed;
+36         Run;
+
+NOTE: There were 4 observations read from the data set WORK.PASSED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37         PROC PRINT data = failed;
+38         Run;
+
+NOTE: There were 2 observations read from the data set WORK.FAILED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

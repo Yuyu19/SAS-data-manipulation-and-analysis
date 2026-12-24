@@ -1,0 +1,125 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro bigloop;
+5
+6          %do i = 1 %to 10;
+7
+8          %let n = 4;
+9
+10         %put Starting the inner loop;
+11
+12              %do j = 1 %to &n;
+13
+14              %put We are in the inner loop;
+15
+16              %end;
+17
+18         %put The inner loop has ended;
+19
+20         %end;
+21
+22         %put &i &j &n;
+23
+24         %mend;
+25
+26         %bigloop;
+Starting the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+The inner loop has ended
+Starting the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+The inner loop has ended
+Starting the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+The inner loop has ended
+Starting the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+The inner loop has ended
+Starting the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+The inner loop has ended
+Starting the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+The inner loop has ended
+Starting the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+The inner loop has ended
+Starting the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+The inner loop has ended
+Starting the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+The inner loop has ended
+Starting the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+We are in the inner loop
+The inner loop has ended
+11 5 4
+27
+28         %macro bigloop;
+29
+30         %let i = 1;
+31
+32         %do %until (&i=10);
+33
+34         %let n = 4;
+35
+36         %put Starting the inner loop;
+37
+38              %do j = 1 %to &n;
+39
+40              %put We are in the inner loop;
+41
+42              %end;
+43
+44         %put The inner loop has ended;
+45
+46         %let i=%eval(&i+1);
+47
+48         %end;
+49
+50         %put &i &j &n;
+51
+52         %mend;
+53
+54         data a3;
+55         z=substr("ABCD",2,1);
+56         Run;
+
+NOTE: The data set WORK.A3 has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
